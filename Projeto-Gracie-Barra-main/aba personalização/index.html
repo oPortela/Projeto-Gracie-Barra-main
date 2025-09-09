@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalizador de Camiseta</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+</head>
+<body>
+
+    <h1>Personalize sua Camiseta</h1>
+
+    <div class="editor-container">
+        <canvas id="tshirt-canvas" width="500" height="600"></canvas>
+    </div>
+
+    <div class="controls">
+        <h3>Adicionar Logo:</h3>
+        <button id="add-front-logo-btn">Logo Frontal</button>
+        <button id="add-sleeve-logo-btn">Logo na Manga Direita</button>
+
+        <button id="delete-btn" class="danger">Excluir Logo Selecionado</button>
+        <button id="download-btn">Baixar Imagem</button>
+
+        <input type="file" id="logo-input" accept="image/*" style="display: none;">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

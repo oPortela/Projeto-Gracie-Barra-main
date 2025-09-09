@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/alterarSenha.css">
+    <title>Alterar Senha - Ordo System</title>
+</head>
+<body>
+    <main>
+        <section id="container">
+            <div id="imagem">
+                <div class="logo-overlay">
+                    <h3>Bem-vindo ao</h3>
+                    <h2>Sistema de Gerencimento</h2>
+                </div>
+            </div>
+
+            <div id="forms">
+                <div class="form-header">
+                    <h1>Alterar Senha</h1>
+                    <h2>Academia Gracie Barra</h2>
+                    <p class="subtitle">Digite seu usuário e sua nova senha</p>
+                </div>
+                
+                <form id="form-alterar-senha" method="post">
+                    <div class="input-group">
+                        <label for="usuario">Usuário</label>
+                        <input type="text" name="usuario" id="usuario" required placeholder="Digite seu usuário">
+                        <span class="input-focus"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="nova-senha">Nova Senha</label>
+                        <div class="password-container">
+                            <input type="password" name="nova-senha" id="nova-senha" required placeholder="Digite sua nova senha">
+                            <button type="button" class="password-toggle" id="password-toggle-nova">
+                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="input-focus"></span>
+                        
+                        <!-- Indicador de força da senha -->
+                        <div class="password-strength" id="password-strength">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strength-fill"></div>
+                            </div>
+                            <div class="strength-text" id="strength-text">Digite uma senha</div>
+                            <div class="strength-requirements">
+                                <div class="requirement" id="req-length">
+                                    <span class="req-icon">✗</span>
+                                    Mínimo 8 caracteres
+                                </div>
+                                <div class="requirement" id="req-uppercase">
+                                    <span class="req-icon">✗</span>
+                                    Uma letra maiúscula
+                                </div>
+                                <div class="requirement" id="req-lowercase">
+                                    <span class="req-icon">✗</span>
+                                    Uma letra minúscula
+                                </div>
+                                <div class="requirement" id="req-number">
+                                    <span class="req-icon">✗</span>
+                                    Um número
+                                </div>
+                                <div class="requirement" id="req-special">
+                                    <span class="req-icon">✗</span>
+                                    Um caractere especial
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="confirmar-senha">Confirmar Nova Senha</label>
+                        <div class="password-container">
+                            <input type="password" name="confirmar-senha" id="confirmar-senha" required placeholder="Confirme sua nova senha">
+                            <button type="button" class="password-toggle" id="password-toggle-confirmar">
+                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="input-focus"></span>
+                        <div class="password-match" id="password-match"></div>
+                    </div>
+
+                    <div id="error-message" class="error-message"></div>
+                    <div id="success-message" class="success-message"></div>
+                    
+                    <button type="submit" id="button-alterar" class="change-button">
+                        <span class="button-text">Alterar Senha</span>
+                        <div class="loading-spinner"></div>
+                    </button>
+
+                    <div class="form-footer">
+                        <a href="login.html" class="back-to-login">Voltar ao Login</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/alterarSenha.js"></script>
+</body>
+</html>

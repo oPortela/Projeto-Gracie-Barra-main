@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/principal.css">
+    <title>Principal</title>
+</head>
+
+<body>
+    <!-- Botão toggle para mobile -->
+    <button class="sidebar-toggle" id="sidebar-toggle">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+        </svg>
+    </button>
+
+    <!-- Overlay para mobile -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Submenu lateral -->
+    <div class="submenu-panel" id="submenu-panel">
+        <div class="submenu-header">
+            <h3 id="submenu-title">Cadastro</h3>
+            <button class="submenu-close" id="submenu-close">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="submenu-content">
+            <!-- Submenu Cadastro -->
+            <div class="submenu-section" id="submenu-cadastro">
+                <a href="cadastroFuncionario.html" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    <span>Funcionário</span>
+                </a>
+                <a href="cadastroClientes.html" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A1.5 1.5 0 0 0 18.54 8H16c-.8 0-1.54.37-2 1l-3 4v7h2v7h3v-7h4z"/>
+                    </svg>
+                    <span>Cliente</span>
+                </a>
+                <a href="#" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2z"/>
+                    </svg>
+                    <span>Fornecedor</span>
+                </a>
+                <a href="cadastroUsuarios.html" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    <span>Usuário</span>
+                </a>
+            </div>
+
+            <!-- Submenu Estoque -->
+            <div class="submenu-section" id="submenu-estoque" style="display: none;">
+                <a href="cadastroProdutos.html" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+                    </svg>
+                    <span>Cadastrar Produto</span>
+                </a>
+                <a href="controleEstoque.html" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                    </svg>
+                    <span>Consultar Estoque</span>
+                </a>
+                <a href="#" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <span>Movimentação</span>
+                </a>
+                <a href="#" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M9 11H7v6h2v-6zm4 0h-2v6h2v-6zm4 0h-2v6h2v-6zm2-7h-3l-1-1h-6l-1 1H5v2h14V4z"/>
+                    </svg>
+                    <span>Baixa de Estoque</span>
+                </a>
+            </div>
+
+            <!-- Submenu Vendas -->
+            <div class="submenu-section" id="submenu-vendas" style="display: none;">
+                <a href="digitarVenda.html" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <span>Nova Venda</span>
+                </a>
+                <a href="#" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                    </svg>
+                    <span>Consultar Vendas</span>
+                </a>
+                <a href="#" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h10c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                    </svg>
+                    <span>Relatórios</span>
+                </a>
+                <a href="#" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+                    </svg>
+                    <span>Financeiro</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conteúdo principal -->
+    <main class="main-content">
+        <header class="content-header">
+            <div>
+                <h1>Dashboard</h1>
+                <div class="breadcrumb">Academia Gracie Barra / Dashboard</div>
+            </div>
+        </header>
+
+        <!--section class="dashboard-cards">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Total de Alunos</span>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path
+                                d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A1.5 1.5 0 0 0 18.54 8H16c-.8 0-1.54.37-2 1l-3 4v7h2v7h3v-7h4z" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-value">248</div>
+                <div class="card-change positive">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <path d="M7 14l5-5 5 5z" />
+                    </svg>
+                    +12% este mês
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Receita Mensal</span>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path
+                                d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-value">R$ 18.420</div>
+                <div class="card-change positive">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <path d="M7 14l5-5 5 5z" />
+                    </svg>
+                    +8% este mês
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Aulas Hoje</span>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-value">12</div>
+                <div class="card-change">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                    </svg>
+                    6 em andamento
+                </div>
+            </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Novos Cadastros</span>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path
+                                d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-value">23</div>
+                <div class="card-change positive">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <path d="M7 14l5-5 5 5z" />
+                    </svg>
+                    +15% esta semana
+                </div>
+            </div>
+        </section-->
+    </main>
+
+    <!-- Sidebar à direita -->
+    <div class="sidebar" id="sidebar">
+        <div class="user-profile">
+            <div class="avatar">
+                <svg viewBox="0 0 24 24" fill="white" width="32" height="32">
+                    <path
+                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z">
+                    </path>
+                </svg>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="#" class="menu-item active" data-submenu="dashboard">
+                <svg viewBox="0 0 24 24" fill="white" width="24" height="24">
+                    <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"></path>
+                </svg>
+                <span class="sidebar-text">Dashboard</span>
+            </a>
+            
+            <a href="#" class="menu-item has-submenu" data-submenu="cadastro">
+                <svg viewBox="0 0 24 24" fill="white" width="24" height="24">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"></path>
+                </svg>
+                <span class="sidebar-text">Cadastro</span>
+                <svg class="submenu-arrow" viewBox="0 0 24 24" fill="white" width="16" height="16">
+                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                </svg>
+            </a>
+            
+            <a href="#" class="menu-item has-submenu" data-submenu="estoque">
+                <svg viewBox="0 0 24 24" fill="white" width="24" height="24">
+                    <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H6V4h2v8l2.5-1.5L13 12V4h5v16z"></path>
+                </svg>
+                <span class="sidebar-text">Estoque</span>
+                <svg class="submenu-arrow" viewBox="0 0 24 24" fill="white" width="16" height="16">
+                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                </svg>
+            </a>
+            
+            <a href="#" class="menu-item has-submenu" data-submenu="vendas">
+                <svg viewBox="0 0 24 24" fill="white" width="24" height="24">
+                    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"></path>
+                </svg>
+                <span class="sidebar-text">Vendas</span>
+                <svg class="submenu-arrow" viewBox="0 0 24 24" fill="white" width="16" height="16">
+                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                </svg>
+            </a>
+        </nav>
+        <div>
+            <a href="api/logout.php" class="menu-item">
+                <svg viewBox="0 0 24 24" fill="white" width="24" height="24">
+                    <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"></path>
+                </svg>
+                <span class="sidebar-text">Sair</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Elementos DOM
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const submenuPanel = document.getElementById('submenu-panel');
+        const submenuClose = document.getElementById('submenu-close');
+        const submenuTitle = document.getElementById('submenu-title');
+
+        // Toggle sidebar para mobile
+        sidebarToggle.addEventListener('click', function () {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+
+        overlay.addEventListener('click', function () {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+            submenuPanel.classList.remove('open');
+        });
+
+        // Fechar submenu
+        submenuClose.addEventListener('click', function () {
+            submenuPanel.classList.remove('open');
+            // Remove active de todos os itens com submenu
+            document.querySelectorAll('.menu-item.has-submenu').forEach(item => {
+                item.classList.remove('active');
+            });
+        });
+
+        // Função para mostrar submenu
+        function showSubmenu(submenuType, title) {
+            // Esconder todas as seções do submenu
+            document.querySelectorAll('.submenu-section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Mostrar a seção específica
+            const targetSection = document.getElementById(`submenu-${submenuType}`);
+            if (targetSection) {
+                targetSection.style.display = 'flex';
+                submenuTitle.textContent = title;
+                submenuPanel.classList.add('open');
+            }
+        }
+
+        // Event listeners para itens do menu com submenu
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            item.addEventListener('click', function (e) {
+                const submenuType = this.getAttribute('data-submenu');
+                
+                if (submenuType && this.classList.contains('has-submenu')) {
+                    e.preventDefault();
+                    
+                    // Remove active de todos os itens
+                    menuItems.forEach(menuItem => {
+                        menuItem.classList.remove('active');
+                    });
+                    
+                    // Adiciona active ao item clicado
+                    this.classList.add('active');
+                    
+                    // Mostra o submenu correspondente
+                    const titles = {
+                        'cadastro': 'Cadastro',
+                        'estoque': 'Estoque',
+                        'vendas': 'Vendas'
+                    };
+                    
+                    showSubmenu(submenuType, titles[submenuType]);
+                } else if (submenuType === 'dashboard') {
+                    // Para dashboard, apenas remove active dos outros e adiciona ao dashboard
+                    menuItems.forEach(menuItem => {
+                        menuItem.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    submenuPanel.classList.remove('open');
+                } else {
+                    // Para itens sem submenu, fechar sidebar em mobile
+                    if (window.innerWidth <= 1024) {
+                        sidebar.classList.remove('open');
+                        overlay.classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        // Fechar submenu ao clicar em um item do submenu
+        const submenuItems = document.querySelectorAll('.submenu-item');
+        submenuItems.forEach(item => {
+            item.addEventListener('click', function () {
+                // Fechar submenu após um pequeno delay para permitir navegação
+                setTimeout(() => {
+                    submenuPanel.classList.remove('open');
+                    document.querySelectorAll('.menu-item.has-submenu').forEach(menuItem => {
+                        menuItem.classList.remove('active');
+                    });
+                }, 200);
+            });
+        });
+
+        // Fechar submenu ao redimensionar a tela
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 1024) {
+                sidebar.classList.remove('open');
+                overlay.classList.remove('show');
+            }
+        });
+
+        // Inicialização - garantir que apenas o dashboard esteja ativo
+        document.addEventListener('DOMContentLoaded', function () {
+            const dashboardItem = document.querySelector('[data-submenu="dashboard"]');
+            if (dashboardItem) {
+                dashboardItem.classList.add('active');
+            }
+        });
+    </script>
+</body>
+
+</html>

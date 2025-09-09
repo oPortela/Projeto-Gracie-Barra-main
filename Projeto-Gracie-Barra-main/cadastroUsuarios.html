@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/cadastroUsuarios.css">
+    <title>Cadastrar Usuário</title>
+</head>
+
+<body>
+    <!-- Botão toggle para mobile -->
+    <button class="sidebar-toggle" id="sidebar-toggle">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+        </svg>
+    </button>
+
+    <!-- Overlay para mobile -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Submenu lateral -->
+    <div class="submenu-panel" id="submenu-panel">
+        <div class="submenu-header">
+            <h3 id="submenu-title">Cadastro</h3>
+            <button class="submenu-close" id="submenu-close">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                    <path
+                        d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="submenu-content">
+            <!-- Submenu Cadastro -->
+            <div class="submenu-section" id="submenu-cadastro">
+                <a href="cadastroFuncionario.html" class="submenu-item" data-permission="funcionarios">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path
+                            d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                    </svg>
+                    <span>Funcionário</span>
+                </a>
+                <a href="cadastroClientes.html" class="submenu-item" data-permission="clientes">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path
+                            d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A1.5 1.5 0 0 0 18.54 8H16c-.8 0-1.54.37-2 1l-3 4v7h2v7h3v-7h4z" />
+                    </svg>
+                    <span>Cliente</span>
+                </a>
+                <a href="#" class="submenu-item" data-permission="fornecedores">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path
+                            d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2z" />
+                    </svg>
+                    <span>Fornecedor</span>
+                </a>
+                <a href="cadastroUsuarios.html" class="submenu-item active" data-permission="usuarios">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                    <span>Usuário</span>
+                </a>
+            </div>
+
+            <!-- Submenu Estoque -->
+            <div class="submenu-section" id="submenu-estoque" style="display: none;">
+                <a href="cadastroProdutos.html" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path
+                            d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z" />
+                    </svg>
+                    <span>Cadastrar Produto</span>
+                </a>
+                <a href="controleEstoque.html" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path
+                            d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
+                    </svg>
+                    <span>Consultar Estoque</span>
+                </a>
+                <a href="#" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                    </svg>
+                    <span>Movimentação</span>
+                </a>
+                <a href="#" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M9 11H7v6h2v-6zm4 0h-2v6h2v-6zm4 0h-2v6h2v-6zm2-7h-3l-1-1h-6l-1 1H5v2h14V4z" />
+                    </svg>
+                    <span>Baixa de Estoque</span>
+                </a>
+            </div>
+
+            <!-- Submenu Vendas -->
+            <div class="submenu-section" id="submenu-vendas" style="display: none;">
+                <a href="digitarVenda.html" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path
+                            d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+                    </svg>
+                    <span>Nova Venda</span>
+                </a>
+                <a href="#" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path
+                            d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
+                    </svg>
+                    <span>Consultar Vendas</span>
+                </a>
+                <a href="#" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path
+                            d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h10c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                    </svg>
+                    <span>Relatórios</span>
+                </a>
+                <a href="#" class="submenu-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path
+                            d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z" />
+                    </svg>
+                    <span>Financeiro</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar à esquerda -->
+    <div class="sidebar" id="sidebar">
+        <div class="user-profile">
+            <div class="avatar">
+                <svg viewBox="0 0 24 24" fill="white" width="32" height="32">
+                    <path
+                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z">
+                    </path>
+                </svg>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="principal.html" class="menu-item active" data-submenu="dashboard">
+                <svg viewBox="0 0 24 24" fill="white" width="24" height="24">
+                    <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"></path>
+                </svg>
+                <span class="sidebar-text">Dashboard</span>
+            </a>
+
+            <a href="#" class="menu-item has-submenu" data-submenu="cadastro">
+                <svg viewBox="0 0 24 24" fill="white" width="24" height="24">
+                    <path
+                        d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z">
+                    </path>
+                </svg>
+                <span class="sidebar-text">Cadastro</span>
+                <svg class="submenu-arrow" viewBox="0 0 24 24" fill="white" width="16" height="16">
+                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+                </svg>
+            </a>
+
+            <a href="#" class="menu-item has-submenu" data-submenu="estoque">
+                <svg viewBox="0 0 24 24" fill="white" width="24" height="24">
+                    <path
+                        d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H6V4h2v8l2.5-1.5L13 12V4h5v16z">
+                    </path>
+                </svg>
+                <span class="sidebar-text">Estoque</span>
+                <svg class="submenu-arrow" viewBox="0 0 24 24" fill="white" width="16" height="16">
+                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+                </svg>
+            </a>
+
+            <a href="#" class="menu-item has-submenu" data-submenu="vendas">
+                <svg viewBox="0 0 24 24" fill="white" width="24" height="24">
+                    <path
+                        d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z">
+                    </path>
+                </svg>
+                <span class="sidebar-text">Vendas</span>
+                <svg class="submenu-arrow" viewBox="0 0 24 24" fill="white" width="16" height="16">
+                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+                </svg>
+            </a>
+        </nav>
+        <div>
+            <a href="api/logout.php" class="menu-item">
+                <svg viewBox="0 0 24 24" fill="white" width="24" height="24">
+                    <path
+                        d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z">
+                    </path>
+                </svg>
+                <span class="sidebar-text">Sair</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal da página-->
+    <main class="main-content">
+        <header class="header">
+            <div class="search-container">
+                <input type="text" id="search-input" class="search-input" placeholder="Pesquisar usuários..." />
+                <button class="search-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="actions">
+                <button class="btn btn-outline" id="export-btn" data-permission="usuarios">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Exportar
+                </button>
+                <button class="btn btn-primary" id="new-user-btn" data-permission="usuarios">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Novo Usuário
+                </button>
+            </div>
+        </header>
+
+        <section class="users-section">
+            <div class="table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th class="checkbox-column">
+                                <input type="checkbox" id="select-all">
+                            </th>
+                            <th class="sortable" data-sort="id">ID</th>
+                            <th class="sortable" data-sort="username">Usuário</th>
+                            <th class="sortable" data-sort="name">Nome</th>
+                            <th class="sortable" data-sort="email">E-mail</th>
+                            <th class="sortable" data-sort="role">Função</th>
+                            <th class="sortable" data-sort="status">Status</th>
+                            <th class="sortable" data-sort="last_login">Último Login</th>
+                            <th>Editar</th>
+                            <th>Excluir</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        <!-- Usuários serão carregados via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Controles de Paginação -->
+            <div class="pagination-container">
+                <div class="pagination-info">
+                    <span id="pagination-info">Mostrando 0 de 0 registros</span>
+                </div>
+                <div class="pagination-controls">
+                    <select id="records-per-page" class="records-select">
+                        <option value="10">10 por página</option>
+                        <option value="25" selected>25 por página</option>
+                        <option value="50">50 por página</option>
+                        <option value="100">100 por página</option>
+                    </select>
+                    <div class="pagination-buttons">
+                        <button id="first-page" class="pagination-btn" title="Primeira página">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M11 17l-5-5 5-5M18 17l-5-5 5-5" />
+                            </svg>
+                        </button>
+                        <button id="prev-page" class="pagination-btn" title="Página anterior">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M15 18l-6-6 6-6" />
+                            </svg>
+                        </button>
+                        <div class="page-numbers" id="page-numbers">
+                            <!-- Números das páginas serão inseridos aqui -->
+                        </div>
+                        <button id="next-page" class="pagination-btn" title="Próxima página">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                        <button id="last-page" class="pagination-btn" title="Última página">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M13 17l5-5-5-5M6 17l5-5-5-5" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para cadastrar e editar usuários -->
+    <div class="modal" id="user-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Novo Usuário</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="user-form">
+                    <div class="form-tabs">
+                        <button type="button" class="tab-btn active" data-tab="basic">Dados Básicos</button>
+                        <button type="button" class="tab-btn" data-tab="permissions">Permissões</button>
+                    </div>
+
+                    <!-- Aba Dados Básicos -->
+                    <div class="tab-content active" id="basic-tab">
+                        <div class="form-group">
+                            <label for="user-id">ID</label>
+                            <input type="text" id="user-id" readonly value="Automático">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="user-username">Nome de Usuário *</label>
+                                <input type="text" id="user-username" required placeholder="Digite o nome de usuário">
+                            </div>
+                            <div class="form-group">
+                                <label for="user-role">Função *</label>
+                                <select id="user-role" required>
+                                    <option value="">Selecione a função</option>
+                                    <option value="administrador">Administrador</option>
+                                    <option value="vendedor">Vendedor</option>
+                                    <option value="costureira">Costureira</option>
+                                    <option value="estoquista">Estoquista</option>
+                                    <option value="financeiro">Financeiro</option>
+                                    <option value="gerente">Gerente</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-name">Nome Completo *</label>
+                            <input type="text" id="user-name" required placeholder="Digite o nome completo">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="user-email">E-mail *</label>
+                                <input type="email" id="user-email" required placeholder="Digite o e-mail">
+                            </div>
+                            <div class="form-group">
+                                <label for="user-cpf">CPF</label>
+                                <input type="text" id="user-cpf" placeholder="000.000.000-00" maxlength="14">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="user-password">Senha *</label>
+                                <input type="password" id="user-password" required placeholder="Digite a senha">
+                            </div>
+                            <div class="form-group">
+                                <label for="user-confirm-password">Confirmar Senha *</label>
+                                <input type="password" id="user-confirm-password" required
+                                    placeholder="Confirme a senha">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-status">Status</label>
+                            <select id="user-status">
+                                <option value="Ativo">Ativo</option>
+                                <option value="Inativo">Inativo</option>
+                                <option value="Bloqueado">Bloqueado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Aba Permissões -->
+                    <div class="tab-content" id="permissions-tab">
+                        <div class="permissions-container">
+                            <h3>Permissões de Acesso</h3>
+                            <p class="permissions-description">Selecione quais módulos do sistema este usuário pode
+                                acessar:</p>
+
+                            <div class="permissions-grid">
+                                <!-- Dashboard -->
+                                <div class="permission-group">
+                                    <div class="permission-header">
+                                        <input type="checkbox" id="perm-dashboard" class="permission-checkbox">
+                                        <label for="perm-dashboard" class="permission-label">
+                                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                                <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z">
+                                                </path>
+                                            </svg>
+                                            Dashboard
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Cadastros -->
+                                <div class="permission-group">
+                                    <div class="permission-header">
+                                        <input type="checkbox" id="perm-cadastros"
+                                            class="permission-checkbox parent-checkbox">
+                                        <label for="perm-cadastros" class="permission-label">
+                                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                                <path
+                                                    d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z">
+                                                </path>
+                                            </svg>
+                                            Cadastros
+                                        </label>
+                                    </div>
+                                    <div class="permission-children">
+                                        <div class="permission-item">
+                                            <input type="checkbox" id="perm-funcionarios"
+                                                class="permission-checkbox child-checkbox" data-parent="perm-cadastros">
+                                            <label for="perm-funcionarios">Funcionários</label>
+                                        </div>
+                                        <div class="permission-item">
+                                            <input type="checkbox" id="perm-clientes"
+                                                class="permission-checkbox child-checkbox" data-parent="perm-cadastros">
+                                            <label for="perm-clientes">Clientes</label>
+                                        </div>
+                                        <div class="permission-item">
+                                            <input type="checkbox" id="perm-fornecedores"
+                                                class="permission-checkbox child-checkbox" data-parent="perm-cadastros">
+                                            <label for="perm-fornecedores">Fornecedores</label>
+                                        </div>
+                                        <div class="permission-item">
+                                            <input type="checkbox" id="perm-usuarios"
+                                                class="permission-checkbox child-checkbox" data-parent="perm-cadastros">
+                                            <label for="perm-usuarios">Usuários</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Estoque -->
+                                <div class="permission-group">
+                                    <div class="permission-header">
+                                        <input type="checkbox" id="perm-estoque"
+                                            class="permission-checkbox parent-checkbox">
+                                        <label for="perm-estoque" class="permission-label">
+                                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                                <path
+                                                    d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H6V4h2v8l2.5-1.5L13 12V4h5v16z">
+                                                </path>
+                                            </svg>
+                                            Estoque
+                                        </label>
+                                    </div>
+                                    <div class="permission-children">
+                                        <div class="permission-item">
+                                            <input type="checkbox" id="perm-produtos"
+                                                class="permission-checkbox child-checkbox" data-parent="perm-estoque">
+                                            <label for="perm-produtos">Cadastrar Produtos</label>
+                                        </div>
+                                        <div class="permission-item">
+                                            <input type="checkbox" id="perm-consultar-estoque"
+                                                class="permission-checkbox child-checkbox" data-parent="perm-estoque">
+                                            <label for="perm-consultar-estoque">Consultar Estoque</label>
+                                        </div>
+                                        <div class="permission-item">
+                                            <input type="checkbox" id="perm-movimentacao"
+                                                class="permission-checkbox child-checkbox" data-parent="perm-estoque">
+                                            <label for="perm-movimentacao">Movimentação</label>
+                                        </div>
+                                        <div class="permission-item">
+                                            <input type="checkbox" id="perm-baixa-estoque"
+                                                class="permission-checkbox child-checkbox" data-parent="perm-estoque">
+                                            <label for="perm-baixa-estoque">Baixa de Estoque</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Vendas -->
+                                <div class="permission-group">
+                                    <div class="permission-header">
+                                        <input type="checkbox" id="perm-vendas"
+                                            class="permission-checkbox parent-checkbox">
+                                        <label for="perm-vendas" class="permission-label">
+                                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                                <path
+                                                    d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z">
+                                                </path>
+                                            </svg>
+                                            Vendas
+                                        </label>
+                                    </div>
+                                    <div class="permission-children">
+                                        <div class="permission-item">
+                                            <input type="checkbox" id="perm-nova-venda"
+                                                class="permission-checkbox child-checkbox" data-parent="perm-vendas">
+                                            <label for="perm-nova-venda">Nova Venda</label>
+                                        </div>
+                                        <div class="permission-item">
+                                            <input type="checkbox" id="perm-consultar-vendas"
+                                                class="permission-checkbox child-checkbox" data-parent="perm-vendas">
+                                            <label for="perm-consultar-vendas">Consultar Vendas</label>
+                                        </div>
+                                        <div class="permission-item">
+                                            <input type="checkbox" id="perm-relatorios"
+                                                class="permission-checkbox child-checkbox" data-parent="perm-vendas">
+                                            <label for="perm-relatorios">Relatórios</label>
+                                        </div>
+                                        <div class="permission-item">
+                                            <input type="checkbox" id="perm-financeiro"
+                                                class="permission-checkbox child-checkbox" data-parent="perm-vendas">
+                                            <label for="perm-financeiro">Financeiro</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Configurações -->
+                                <div class="permission-group">
+                                    <div class="permission-header">
+                                        <input type="checkbox" id="perm-configuracoes" class="permission-checkbox">
+                                        <label for="perm-configuracoes" class="permission-label">
+                                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                                <path
+                                                    d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.82,11.69,4.82,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z">
+                                                </path>
+                                            </svg>
+                                            Configurações
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="preset-permissions">
+                                <h4>Perfis Pré-definidos</h4>
+                                <div class="preset-buttons">
+                                    <button type="button" class="btn btn-outline preset-btn"
+                                        data-preset="administrador">Administrador</button>
+                                    <button type="button" class="btn btn-outline preset-btn"
+                                        data-preset="vendedor">Vendedor</button>
+                                    <button type="button" class="btn btn-outline preset-btn"
+                                        data-preset="costureira">Costureira</button>
+                                    <button type="button" class="btn btn-outline preset-btn"
+                                        data-preset="estoquista">Estoquista</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-btn">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" id="save-btn">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmação de exclusão -->
+    <div class="modal" id="confirmation-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirmar Exclusão</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Tem certeza que deseja excluir este usuário?</p>
+                <div class="form-group actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-delete-btn">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="confirm-delete-btn">Excluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast para notificações -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-message"></span>
+    </div>
+
+    <script src="js/permissions.js"></script>
+    <script src="js/cadastroUsuarios.js"></script>
+</body>
+
+</html>

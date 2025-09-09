@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/login.css">
+    <title>Login - Ordo System</title>
+</head>
+<body>
+    <main>
+        <section id="container">
+            <div id="imagem">
+                <div class="logo-overlay">
+                    <h3>Bem-vindo ao</h3>
+                    <h2>Sistema de Gerencimento</h2>
+                </div>
+            </div>
+
+            <div id="forms">
+                <div class="form-header">
+                    <h1>Login</h1>
+                    <h2>Academia Gracie Barra</h2>
+                </div>
+                
+                <form id="form-login" method="post">
+                    <div class="input-group">
+                        <label for="usuario">Usuário</label>
+                        <input type="text" name="usuario" id="usuario" required placeholder="Digite seu usuário">
+                        <span class="input-focus"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="senha">Senha</label>
+                        <div class="password-container">
+                            <input type="password" name="senha" id="senha" required placeholder="Digite sua senha">
+                            <button type="button" class="password-toggle" id="password-toggle">
+                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="input-focus"></span>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="remember">
+                            <span class="checkmark"></span>
+                            Lembrar-me
+                        </label>
+                        <a href="alterarSenha.html" class="forgot-password">Esqueceu sua senha?</a>
+                    </div>
+
+                    <div id="error-message" class="error-message"></div>
+                    
+                    <button type="submit" id="button-logar" class="login-button">
+                        <span class="button-text">Entrar</span>
+                        <div class="loading-spinner"></div>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/login.js"></script>
+</body>
+</html>
